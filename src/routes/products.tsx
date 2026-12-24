@@ -43,7 +43,7 @@ function ProductsPage() {
       <section id="xsemble" className="scroll-mt-24 py-16 lg:py-20">
         <div className="container-site">
           <div className="card-premium p-8 sm:p-12">
-            <h2 className="text-2xl font-bold text-primary sm:text-3xl">Xsemble Platform</h2>
+            <h2 className="text-2xl font-bold text-foreground sm:text-3xl">Xsemble Platform</h2>
             <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
               With Xsemble, an application is described by a visual model and built from components
               that fit into it. Because the software is assembled from that model, the model is

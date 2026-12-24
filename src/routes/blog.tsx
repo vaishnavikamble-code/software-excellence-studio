@@ -26,7 +26,7 @@ function BlogPage() {
         <div className="container-site grid max-w-4xl gap-6">
           {blogPosts.map((p) => (
             <article key={p.id} id={p.id} className="card-premium scroll-mt-28 p-8 sm:p-10">
-              <h2 className="text-2xl font-semibold text-primary sm:text-3xl">{p.title}</h2>
+              <h2 className="text-2xl font-semibold text-foreground sm:text-3xl">{p.title}</h2>
               <p className="mt-3 text-lg font-medium text-foreground">{p.summary}</p>
               {p.body.map((para) => (
                 <p key={para.slice(0, 24)} className="mt-4 text-base text-muted-foreground">

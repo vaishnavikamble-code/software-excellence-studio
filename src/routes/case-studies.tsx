@@ -26,10 +26,10 @@ function CaseStudiesPage() {
         <div className="container-site grid gap-6 md:grid-cols-2">
           {caseStudies.map((c) => (
             <article key={c.id} id={c.id} className="card-premium scroll-mt-28 p-8">
-              <span className="rounded-full bg-cyan-soft px-3 py-1 text-sm font-semibold text-foreground">
+              <span className="rounded-full bg-teal-soft px-3 py-1 text-sm font-semibold text-teal">
                 {c.tag}
               </span>
-              <h2 className="mt-4 text-2xl font-semibold text-primary">{c.title}</h2>
+              <h2 className="mt-4 text-2xl font-semibold text-foreground">{c.title}</h2>
               <p className="mt-3 text-lg text-foreground">{c.text}</p>
               <p className="mt-3 text-base text-muted-foreground">{c.detail}</p>
             </article>

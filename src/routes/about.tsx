@@ -81,13 +81,13 @@ function AboutPage() {
           </div>
         </div>
       </section>
-      <section id="testimonials" className="scroll-mt-24 py-16 lg:py-20">
+      <section id="testimonials" className="scroll-mt-24 bg-lavender-bg py-16 lg:py-20">
         <div className="container-site">
           <SectionHeading eyebrow="Testimonials" title="What Our Clients Say" />
           <Testimonials />
         </div>
       </section>
-      <section className="pb-16 lg:pb-20">
+      <section className="py-16 lg:py-20">
         <div className="container-site">
           <CtaPanel
             title="Ready to Carve Out Your Success Story with Us?"

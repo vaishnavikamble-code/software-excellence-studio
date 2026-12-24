@@ -31,7 +31,7 @@ function ApproachPage() {
           >
             <IconTile icon={DraftingCompass} />
             <div>
-              <h2 className="text-2xl font-semibold text-primary sm:text-3xl">
+              <h2 className="text-2xl font-semibold text-foreground sm:text-3xl">
                 Blueprint-led Development
               </h2>
               <p className="mt-3 text-lg text-foreground">
@@ -54,7 +54,7 @@ function ApproachPage() {
               >
                 <IconTile icon={a.icon} tone={i % 2 === 0 ? "cyan" : "primary"} />
                 <div>
-                  <h2 className="text-2xl font-semibold text-primary sm:text-3xl">{a.title}</h2>
+                  <h2 className="text-2xl font-semibold text-foreground sm:text-3xl">{a.title}</h2>
                   <p className="mt-3 text-lg text-foreground">{a.text}</p>
                   <p className="mt-3 text-base text-muted-foreground">{a.detail}</p>
                 </div>

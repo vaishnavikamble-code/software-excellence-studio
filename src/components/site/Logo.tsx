@@ -2,10 +2,10 @@ import { Link } from "@tanstack/react-router";
 
 import { company } from "@/lib/site-data";
 
-export function LogoMark({ className = "size-10" }: { className?: string }) {
+export function LogoMark({ className = "size-10", light = false }: { className?: string; light?: boolean }) {
   return (
     <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-      <g className="fill-primary">
+      <g className={light ? "fill-primary-light" : "fill-primary"}>
         <path d="M24 3l9 9-9 9-9-9z" />
         <path d="M12 15l9 9-9 9-9-9z" />
         <path d="M36 15l9 9-9 9-9-9z" />

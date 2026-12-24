@@ -27,7 +27,7 @@ function ContactPage() {
       <section className="py-16 lg:py-20">
         <div className="container-site grid gap-8 lg:grid-cols-[1.6fr_1fr]">
           <div className="card-premium p-6 sm:p-10">
-            <h2 className="text-2xl font-bold text-primary">Send us a message</h2>
+            <h2 className="text-2xl font-bold text-foreground">Send us a message</h2>
             <p className="mb-8 mt-2 text-muted-foreground">
               Fields marked with <span className="text-primary">*</span> are required.
             </p>

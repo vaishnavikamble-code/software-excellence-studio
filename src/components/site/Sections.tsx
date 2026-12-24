@@ -10,32 +10,48 @@ export function SectionHeading({
   title,
   text,
   align = "center",
+  onDark = false,
 }: {
   eyebrow?: string;
   title: string;
   text?: string;
   align?: "center" | "left";
+  onDark?: boolean;
 }) {
   return (
     <div className={align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-2xl"}>
       {eyebrow && (
-        <p className="mb-3 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em] text-foreground">
+        <p
+          className={`mb-3 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em] ${onDark ? "text-cyan" : "text-teal"}`}
+        >
           <span className="h-0.5 w-6 rounded-full bg-cyan" aria-hidden="true" />
           {eyebrow}
         </p>
       )}
-      <h2 className="text-3xl font-bold text-primary sm:text-4xl">{title}</h2>
-      {text && <p className="mt-4 text-lg text-muted-foreground">{text}</p>}
+      <h2 className={`text-3xl font-bold sm:text-4xl ${onDark ? "text-on-navy" : "text-foreground"}`}>
+        {title}
+      </h2>
+      {text && (
+        <p className={`mt-4 text-lg ${onDark ? "text-on-navy-muted" : "text-muted-foreground"}`}>{text}</p>
+      )}
     </div>
   );
 }
 
-export function IconTile({ icon: Icon, tone = "primary" }: { icon: Feature["icon"]; tone?: "primary" | "cyan" }) {
+export type Tone = "primary" | "cyan" | "blue" | "teal" | "onNavy";
+
+const tileTones: Record<Tone, string> = {
+  primary: "bg-primary-soft text-primary",
+  cyan: "bg-cyan-soft text-teal",
+  blue: "bg-blue-soft text-blue",
+  teal: "bg-teal-soft text-teal",
+  onNavy: "bg-navy-deep text-cyan border border-navy-line",
+};
+
+export function IconTile({ icon: Icon, tone = "primary" }: { icon: Feature["icon"]; tone?: Tone }) {
   return (
     <span
-      className={`inline-flex size-14 shrink-0 items-center justify-center rounded-xl ${
-        tone === "cyan" ? "bg-cyan-soft text-foreground" : "bg-primary-soft text-primary"
-      }`}
+      className={`inline-flex size-14 shrink-0 items-center justify-center rounded-xl ${tileTones[tone]}`}
     >
       <Icon className="size-7" strokeWidth={1.75} aria-hidden="true" />
     </span>
@@ -47,11 +63,11 @@ export function PageHero({ eyebrow, title, text }: { eyebrow: string; title: str
     <section className="relative overflow-hidden border-b border-border bg-card">
       <div className="pointer-events-none absolute inset-0 bg-hero" aria-hidden="true" />
       <div className="container-site relative py-14 sm:py-20">
-        <p className="mb-3 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em] text-foreground">
+        <p className="mb-3 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em] text-teal">
           <span className="h-0.5 w-6 rounded-full bg-cyan" aria-hidden="true" />
           {eyebrow}
         </p>
-        <h1 className="max-w-3xl text-4xl font-bold text-primary sm:text-5xl">{title}</h1>
+        <h1 className="max-w-3xl text-4xl font-bold text-foreground sm:text-5xl">{title}</h1>
         <p className="mt-5 max-w-2xl text-lg text-muted-foreground">{text}</p>
       </div>
     </section>
@@ -62,26 +78,41 @@ export function CtaPanel({
   title,
   text,
   children,
+  variant = "dark",
 }: {
   title: string;
   text: string;
   children?: ReactNode;
+  variant?: "dark" | "light";
 }) {
+  const dark = variant === "dark";
   return (
-    <div className="card-premium relative overflow-hidden p-8 sm:p-12">
-      <div className="pointer-events-none absolute inset-0 bg-hero" aria-hidden="true" />
-      <div
-        className="pointer-events-none absolute -right-6 -top-6 hidden size-40 bg-dots opacity-70 sm:block"
-        aria-hidden="true"
-      />
+    <div
+      className={`relative overflow-hidden rounded-[calc(var(--radius)+4px)] p-8 sm:p-12 ${
+        dark ? "bg-navy-glow shadow-card" : "card-premium"
+      }`}
+    >
+      {dark ? (
+        <span className="absolute inset-x-0 top-0 h-1 bg-cyan" aria-hidden="true" />
+      ) : (
+        <div className="pointer-events-none absolute inset-0 bg-hero" aria-hidden="true" />
+      )}
       <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
         <div className="max-w-2xl">
-          <h2 className="text-2xl font-bold text-primary sm:text-3xl">{title}</h2>
-          <p className="mt-3 text-lg text-muted-foreground">{text}</p>
+          <h2 className={`text-2xl font-bold sm:text-3xl ${dark ? "text-on-navy" : "text-foreground"}`}>
+            {title}
+          </h2>
+          <p className={`mt-3 text-lg ${dark ? "text-on-navy-muted" : "text-muted-foreground"}`}>
+            {text}
+          </p>
         </div>
         <div className="flex shrink-0 flex-wrap gap-3">
           {children ?? (
-            <Button asChild size="xl">
+            <Button
+              asChild
+              size="xl"
+              className={dark ? "bg-card text-primary hover:bg-primary-soft" : ""}
+            >
               <Link to="/contact">
                 Contact Us <ArrowRight />
               </Link>
@@ -103,7 +134,7 @@ export function Testimonials() {
   return (
     <div className="mx-auto mt-12 max-w-4xl">
       <figure className="card-premium relative p-8 sm:p-12" aria-live="polite">
-        <Quote className="size-10 text-cyan" aria-hidden="true" />
+        <Quote className="size-10 text-teal" aria-hidden="true" />
         <blockquote className="mt-5 text-lg leading-relaxed text-foreground sm:text-xl">
           “{t.quote}”
         </blockquote>

@@ -23,6 +23,19 @@ export const Route = createFileRoute("/")({
 const readMore =
   "inline-flex items-center gap-1.5 font-semibold text-primary transition-colors hover:text-primary-hover [&_svg]:size-4 [&_svg]:transition-transform hover:[&_svg]:translate-x-1";
 
+const advTints = [
+  { card: "bg-lavender-bg", icon: "text-primary" },
+  { card: "bg-cyan-soft", icon: "text-teal" },
+  { card: "bg-blue-soft", icon: "text-blue" },
+  { card: "bg-warm-soft", icon: "text-foreground" },
+];
+const offeringTones = ["primary", "blue", "teal"] as const;
+const caseAccents = [
+  { bar: "bg-teal", tag: "bg-teal-soft text-teal" },
+  { bar: "bg-blue", tag: "bg-blue-soft text-blue" },
+  { bar: "bg-primary", tag: "bg-primary-soft text-primary" },
+];
+
 function Index() {
   return (
     <>
@@ -39,8 +52,9 @@ function Index() {
               <span className="size-2 rounded-full bg-cyan" aria-hidden="true" />
               Blueprint-led Software Development
             </p>
-            <h1 className="text-4xl font-bold text-primary sm:text-5xl lg:text-[3.4rem] lg:leading-[1.12]">
-              Software built to succeed, and to stand the test of time
+            <h1 className="text-4xl font-bold text-foreground sm:text-5xl lg:text-[3.4rem] lg:leading-[1.12]">
+              Software built to <span className="text-primary">succeed</span>, and to stand the{" "}
+              <span className="text-primary">test of time</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg text-muted-foreground sm:text-xl">
               Acism designs, builds and modernizes business-critical software from a visual
@@ -60,7 +74,7 @@ function Index() {
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-base font-medium text-foreground">
               {["Guarantee of success", "5-year warranty", "Always-current visual model"].map((t) => (
                 <li key={t} className="inline-flex items-center gap-2">
-                  <Check className="size-4 text-cyan" strokeWidth={3} aria-hidden="true" />
+                  <Check className="size-4 text-teal" strokeWidth={3} aria-hidden="true" />
                   {t}
                 </li>
               ))}
@@ -89,9 +103,13 @@ function Index() {
               key={a.id}
               to="/approach"
               hash={a.id === "unique" ? "blueprint" : a.id}
-              className="card-premium card-lift flex flex-col p-6"
+              className={`card-premium card-lift flex flex-col p-6 ${advTints[i]?.card ?? ""}`}
             >
-              <IconTile icon={a.icon} tone={i % 2 === 1 ? "cyan" : "primary"} />
+              <span
+                className={`inline-flex size-14 items-center justify-center rounded-xl bg-card shadow-xs ${advTints[i]?.icon ?? "text-primary"}`}
+              >
+                <a.icon className="size-7" strokeWidth={1.75} aria-hidden="true" />
+              </span>
               <h2 className="mt-5 text-xl font-semibold text-foreground">{a.title}</h2>
               <p className="mt-2 text-base text-muted-foreground">{a.text}</p>
             </Link>
@@ -135,8 +153,8 @@ function Index() {
                 "It is delivered with a guarantee and protected by a warranty.",
               ].map((b) => (
                 <li key={b} className="flex gap-3 text-base text-foreground">
-                  <span className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-cyan-soft">
-                    <Check className="size-3.5 text-foreground" strokeWidth={3} aria-hidden="true" />
+                  <span className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-teal-soft">
+                    <Check className="size-3.5 text-teal" strokeWidth={3} aria-hidden="true" />
                   </span>
                   {b}
                 </li>
@@ -160,9 +178,9 @@ function Index() {
             text="Discover how Acism helps businesses achieve excellence through tailored solutions."
           />
           <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {offerings.map((o) => (
+            {offerings.map((o, i) => (
               <article key={o.id} className="card-premium card-lift flex flex-col p-8">
-                <IconTile icon={o.icon} />
+                <IconTile icon={o.icon} tone={offeringTones[i] ?? "primary"} />
                 <h3 className="mt-6 text-2xl font-semibold text-foreground">{o.title}</h3>
                 <p className="mt-3 flex-1 text-base text-muted-foreground">{o.text}</p>
                 <Link to="/services" hash={o.id} className={`${readMore} mt-6`}>
@@ -176,29 +194,34 @@ function Index() {
       </section>
 
       {/* AI */}
-      <section className="py-20 lg:py-24">
+      <section className="bg-navy-glow py-20 lg:py-24">
         <div className="container-site">
           <SectionHeading
+            onDark
             eyebrow="Intelligent systems"
             title="AI & Generative AI Solutions"
             text="Helping businesses build intelligent systems using Artificial Intelligence, Machine Learning, and Large Language Models."
           />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {aiSolutions.map((s) => (
-              <article key={s.id} className="card-premium card-lift relative overflow-hidden p-7">
-                <span className="absolute inset-x-0 top-0 h-1 bg-cyan" aria-hidden="true" />
-                <IconTile icon={s.icon} tone="cyan" />
-                <h3 className="mt-5 text-xl font-semibold text-foreground">{s.title}</h3>
-                <p className="mt-2.5 text-base text-muted-foreground">{s.text}</p>
+              <article key={s.id} className="card-on-navy p-7">
+                <IconTile icon={s.icon} tone="onNavy" />
+                <h3 className="mt-5 text-xl font-semibold text-on-navy">{s.title}</h3>
+                <p className="mt-2.5 text-base text-on-navy-muted">{s.text}</p>
               </article>
             ))}
           </div>
-          <div className="mt-12">
-            <CtaPanel
-              title="Need help choosing the right solution?"
-              text="Talk to our experts and get clear direction on which services best fit your needs."
-            />
-          </div>
+        </div>
+      </section>
+
+      {/* Need help */}
+      <section className="py-16 lg:py-20">
+        <div className="container-site">
+          <CtaPanel
+            variant="light"
+            title="Need help choosing the right solution?"
+            text="Talk to our experts and get clear direction on which services best fit your needs."
+          />
         </div>
       </section>
 
@@ -211,9 +234,18 @@ function Index() {
             text="Explore how we have helped clients across industries with innovative solutions and measurable results."
           />
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {caseStudies.map((c) => (
-              <article key={c.id} className="card-premium card-lift flex flex-col p-7">
-                <span className="self-start rounded-full bg-cyan-soft px-3 py-1 text-sm font-semibold text-foreground">
+            {caseStudies.map((c, i) => (
+              <article
+                key={c.id}
+                className="card-premium card-lift relative flex flex-col overflow-hidden p-7"
+              >
+                <span
+                  className={`absolute inset-x-0 top-0 h-1 ${caseAccents[i % 3]?.bar ?? "bg-teal"}`}
+                  aria-hidden="true"
+                />
+                <span
+                  className={`self-start rounded-full px-3 py-1 text-sm font-semibold ${caseAccents[i % 3]?.tag ?? ""}`}
+                >
                   {c.tag}
                 </span>
                 <h3 className="mt-4 text-xl font-semibold text-foreground">{c.title}</h3>
@@ -229,7 +261,7 @@ function Index() {
       </section>
 
       {/* Testimonials */}
-      <section className="py-20 lg:py-24">
+      <section className="bg-lavender-bg py-20 lg:py-24">
         <div className="container-site">
           <SectionHeading eyebrow="Testimonials" title="What Our Clients Say" />
           <Testimonials />
@@ -237,7 +269,7 @@ function Index() {
       </section>
 
       {/* Final CTA */}
-      <section className="pb-20 lg:pb-24">
+      <section className="py-16 lg:py-20">
         <div className="container-site">
           <CtaPanel
             title="Ready to Carve Out Your Success Story with Us?"
