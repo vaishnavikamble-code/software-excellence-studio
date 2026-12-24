@@ -27,7 +27,7 @@ function IndustriesPage() {
         <div className="container-site grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {industries.map((ind, i) => (
             <article key={ind.id} id={ind.id} className="card-premium card-lift flex scroll-mt-28 flex-col p-8">
-              <IconTile icon={ind.icon} tone={i % 2 === 1 ? "cyan" : "primary"} />
+              <IconTile icon={ind.icon} tone={(["primary", "blue", "teal"] as const)[i % 3] ?? "primary"} />
               <h2 className="mt-5 text-2xl font-semibold text-foreground">{ind.title}</h2>
               <p className="mt-2.5 flex-1 text-base text-muted-foreground">{ind.text}</p>
               <Link

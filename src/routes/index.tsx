@@ -24,12 +24,13 @@ const readMore =
   "inline-flex items-center gap-1.5 font-semibold text-primary transition-colors hover:text-primary-hover [&_svg]:size-4 [&_svg]:transition-transform hover:[&_svg]:translate-x-1";
 
 const advTints = [
-  { card: "bg-lavender-bg", icon: "text-primary" },
-  { card: "bg-cyan-soft", icon: "text-teal" },
+  { card: "bg-lavender-bg", icon: "text-blue" },
+  { card: "bg-teal-soft", icon: "text-teal" },
   { card: "bg-blue-soft", icon: "text-blue" },
-  { card: "bg-warm-soft", icon: "text-foreground" },
+  { card: "bg-warm-soft", icon: "text-teal" },
 ];
 const offeringTones = ["primary", "blue", "teal"] as const;
+const offeringTints = ["bg-lavender-bg", "bg-blue-soft", "bg-card"];
 const caseAccents = [
   { bar: "bg-teal", tag: "bg-teal-soft text-teal" },
   { bar: "bg-blue", tag: "bg-blue-soft text-blue" },
@@ -49,12 +50,12 @@ function Index() {
         <div className="container-site relative grid items-center gap-10 pb-28 pt-12 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:pb-36 lg:pt-20">
           <div>
             <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-sm font-semibold text-foreground shadow-xs">
-              <span className="size-2 rounded-full bg-cyan" aria-hidden="true" />
+              <span className="size-2 rounded-full bg-teal" aria-hidden="true" />
               Blueprint-led Software Development
             </p>
             <h1 className="text-4xl font-bold text-foreground sm:text-5xl lg:text-[3.4rem] lg:leading-[1.12]">
               Software built to <span className="text-primary">succeed</span>, and to stand the{" "}
-              <span className="text-primary">test of time</span>
+              <span className="text-teal">test of time</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg text-muted-foreground sm:text-xl">
               Acism designs, builds and modernizes business-critical software from a visual
@@ -170,7 +171,7 @@ function Index() {
       </section>
 
       {/* Offerings */}
-      <section className="border-y border-border bg-card py-20 lg:py-24">
+      <section className="border-y border-border bg-warm-soft py-20 lg:py-24">
         <div className="container-site">
           <SectionHeading
             eyebrow="What we do"
@@ -179,8 +180,11 @@ function Index() {
           />
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {offerings.map((o, i) => (
-              <article key={o.id} className="card-premium card-lift flex flex-col p-8">
-                <IconTile icon={o.icon} tone={offeringTones[i] ?? "primary"} />
+              <article
+                key={o.id}
+                className={`card-premium card-lift flex flex-col p-8 ${offeringTints[i] ?? ""}`}
+              >
+                <IconTile icon={o.icon} tone={offeringTones[i] ?? "primary"} plain={i < 2} />
                 <h3 className="mt-6 text-2xl font-semibold text-foreground">{o.title}</h3>
                 <p className="mt-3 flex-1 text-base text-muted-foreground">{o.text}</p>
                 <Link to="/services" hash={o.id} className={`${readMore} mt-6`}>
@@ -226,7 +230,7 @@ function Index() {
       </section>
 
       {/* Case studies */}
-      <section className="border-y border-border bg-card py-20 lg:py-24">
+      <section className="border-y border-border bg-blue-soft py-20 lg:py-24">
         <div className="container-site">
           <SectionHeading
             eyebrow="Case studies"

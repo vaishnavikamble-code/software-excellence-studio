@@ -52,7 +52,7 @@ function ApproachPage() {
                 id={a.id}
                 className="card-premium grid scroll-mt-28 gap-6 p-8 sm:grid-cols-[auto_1fr] sm:p-10"
               >
-                <IconTile icon={a.icon} tone={i % 2 === 0 ? "cyan" : "primary"} />
+                <IconTile icon={a.icon} tone={i % 2 === 0 ? "teal" : "blue"} />
                 <div>
                   <h2 className="text-2xl font-semibold text-foreground sm:text-3xl">{a.title}</h2>
                   <p className="mt-3 text-lg text-foreground">{a.text}</p>

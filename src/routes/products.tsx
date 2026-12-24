@@ -53,13 +53,13 @@ function ProductsPage() {
           </div>
         </div>
       </section>
-      <section id="how-it-works" className="scroll-mt-24 border-y border-border bg-card py-16 lg:py-20">
+      <section id="how-it-works" className="scroll-mt-24 border-y border-border bg-warm-soft py-16 lg:py-20">
         <div className="container-site">
           <SectionHeading eyebrow="How it works" title="From blueprint to working software" />
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {steps.map((s, i) => (
-              <article key={s.title} className="card-premium p-8">
-                <IconTile icon={s.icon} tone={i === 1 ? "cyan" : "primary"} />
+              <article key={s.title} className="card-premium card-lift p-8">
+                <IconTile icon={s.icon} tone={(["primary", "blue", "teal"] as const)[i] ?? "primary"} />
                 <h3 className="mt-5 text-xl font-semibold text-foreground">{s.title}</h3>
                 <p className="mt-2.5 text-base text-muted-foreground">{s.text}</p>
               </article>

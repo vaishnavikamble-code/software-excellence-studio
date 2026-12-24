@@ -24,9 +24,11 @@ function CaseStudiesPage() {
       />
       <section className="py-16 lg:py-20">
         <div className="container-site grid gap-6 md:grid-cols-2">
-          {caseStudies.map((c) => (
-            <article key={c.id} id={c.id} className="card-premium scroll-mt-28 p-8">
-              <span className="rounded-full bg-teal-soft px-3 py-1 text-sm font-semibold text-teal">
+          {caseStudies.map((c, i) => (
+            <article key={c.id} id={c.id} className="card-premium card-lift scroll-mt-28 p-8">
+              <span
+                className={`rounded-full px-3 py-1 text-sm font-semibold ${["bg-teal-soft text-teal", "bg-blue-soft text-blue", "bg-primary-soft text-primary"][i % 3] ?? ""}`}
+              >
                 {c.tag}
               </span>
               <h2 className="mt-4 text-2xl font-semibold text-foreground">{c.title}</h2>

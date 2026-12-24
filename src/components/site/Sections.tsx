@@ -40,6 +40,14 @@ export function SectionHeading({
 
 export type Tone = "primary" | "cyan" | "blue" | "teal" | "onNavy";
 
+const tileText: Record<Tone, string> = {
+  primary: "text-primary",
+  cyan: "text-teal",
+  blue: "text-blue",
+  teal: "text-teal",
+  onNavy: "text-cyan",
+};
+
 const tileTones: Record<Tone, string> = {
   primary: "bg-primary-soft text-primary",
   cyan: "bg-cyan-soft text-teal",
@@ -48,10 +56,19 @@ const tileTones: Record<Tone, string> = {
   onNavy: "bg-navy-deep text-cyan border border-navy-line",
 };
 
-export function IconTile({ icon: Icon, tone = "primary" }: { icon: Feature["icon"]; tone?: Tone }) {
+export function IconTile({
+  icon: Icon,
+  tone = "primary",
+  plain = false,
+}: {
+  icon: Feature["icon"];
+  tone?: Tone;
+  /** White tile for use on tinted cards. */
+  plain?: boolean;
+}) {
   return (
     <span
-      className={`inline-flex size-14 shrink-0 items-center justify-center rounded-xl ${tileTones[tone]}`}
+      className={`inline-flex size-14 shrink-0 items-center justify-center rounded-xl ${plain ? `bg-card shadow-xs ${tileText[tone]}` : tileTones[tone]}`}
     >
       <Icon className="size-7" strokeWidth={1.75} aria-hidden="true" />
     </span>
@@ -93,7 +110,7 @@ export function CtaPanel({
       }`}
     >
       {dark ? (
-        <span className="absolute inset-x-0 top-0 h-1 bg-cyan" aria-hidden="true" />
+        <span className="absolute inset-x-0 top-0 h-1 bg-teal" aria-hidden="true" />
       ) : (
         <div className="pointer-events-none absolute inset-0 bg-hero" aria-hidden="true" />
       )}
@@ -111,7 +128,7 @@ export function CtaPanel({
             <Button
               asChild
               size="xl"
-              className={dark ? "bg-card text-primary hover:bg-primary-soft" : ""}
+              className={dark ? "ring-1 ring-primary-light/40" : ""}
             >
               <Link to="/contact">
                 Contact Us <ArrowRight />
@@ -139,7 +156,7 @@ export function Testimonials() {
           “{t.quote}”
         </blockquote>
         <figcaption className="mt-7 flex items-center gap-4 border-t border-border pt-6">
-          <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-primary-soft font-display text-lg font-bold text-primary">
+          <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-blue-soft font-display text-lg font-bold text-blue">
             {t.name.charAt(0)}
           </span>
           <span className="min-w-0">
@@ -156,7 +173,7 @@ export function Testimonials() {
           type="button"
           onClick={() => go(-1)}
           aria-label="Previous testimonial"
-          className="inline-flex size-11 items-center justify-center rounded-full border border-border bg-card text-primary shadow-xs transition-colors hover:border-primary hover:bg-accent"
+          className="inline-flex size-11 items-center justify-center rounded-full border border-border bg-card text-blue shadow-xs transition-colors hover:border-blue hover:bg-blue-soft"
         >
           <ChevronLeft className="size-5" />
         </button>
@@ -176,7 +193,7 @@ export function Testimonials() {
           type="button"
           onClick={() => go(1)}
           aria-label="Next testimonial"
-          className="inline-flex size-11 items-center justify-center rounded-full border border-border bg-card text-primary shadow-xs transition-colors hover:border-primary hover:bg-accent"
+          className="inline-flex size-11 items-center justify-center rounded-full border border-border bg-card text-blue shadow-xs transition-colors hover:border-blue hover:bg-blue-soft"
         >
           <ChevronRight className="size-5" />
         </button>

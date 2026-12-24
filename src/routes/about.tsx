@@ -63,7 +63,7 @@ function AboutPage() {
           </div>
         </div>
       </section>
-      <section id="philosophy" className="scroll-mt-24 border-y border-border bg-card py-16 lg:py-20">
+      <section id="philosophy" className="scroll-mt-24 border-y border-border bg-warm-soft py-16 lg:py-20">
         <div className="container-site">
           <SectionHeading
             eyebrow="Our philosophy"
@@ -72,8 +72,8 @@ function AboutPage() {
           />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {advantages.map((a, i) => (
-              <article key={a.id} className="card-premium p-6">
-                <IconTile icon={a.icon} tone={i % 2 === 1 ? "cyan" : "primary"} />
+              <article key={a.id} className="card-premium card-lift p-6">
+                <IconTile icon={a.icon} tone={i % 2 === 1 ? "teal" : "blue"} />
                 <h3 className="mt-5 text-xl font-semibold text-foreground">{a.title}</h3>
                 <p className="mt-2 text-base text-muted-foreground">{a.text}</p>
               </article>

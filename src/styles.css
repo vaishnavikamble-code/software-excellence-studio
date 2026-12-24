@@ -96,11 +96,11 @@
 
 :root {
   --radius: 0.875rem;
-  /* Brand: Primary #6633CC, Dark #26394C, Secondary #69677A, Accent #24C8D8, Background #F7F9FC, Cards #FFFFFF */
+  /* Brand: Primary #6633CC, Text/Deep navy #1B2A3A, Secondary #69677A, Accent #24C8D8, Background #F7F9FC, Cards #FFFFFF */
   --background: oklch(0.9814 0.0045 258.32);
-  --foreground: oklch(0.3371 0.0417 249.15);
+  --foreground: oklch(0.2794 0.036 250.77);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.3371 0.0417 249.15);
+  --card-foreground: oklch(0.2794 0.036 250.77);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
   --primary: oklch(0.4824 0.2178 291.13);
@@ -110,7 +110,7 @@
   --secondary: oklch(0.9456 0.022 300.2);
   --secondary-foreground: oklch(0.4824 0.2178 291.13);
   --muted: oklch(0.962 0.008 260);
-  --muted-foreground: oklch(0.5224 0.0297 290.16);
+  --muted-foreground: oklch(0.47 0.03 262);
   --accent: oklch(0.9456 0.022 300.2);
   --accent-foreground: oklch(0.4824 0.2178 291.13);
   --cyan: oklch(0.7625 0.1248 205.49);
@@ -132,17 +132,17 @@
   --border: oklch(0.9303 0.0116 264.51);
   --input: oklch(0.9 0.014 264.51);
   --ring: oklch(0.4824 0.2178 291.13);
-  --shadow-card: 0 1px 2px oklch(0.3371 0.0417 249.15 / 0.04), 0 10px 30px -14px oklch(0.3371 0.0417 249.15 / 0.16);
-  --shadow-card-hover: 0 2px 4px oklch(0.3371 0.0417 249.15 / 0.05), 0 22px 44px -18px oklch(0.4824 0.2178 291.13 / 0.3);
+  --shadow-card: 0 1px 2px oklch(0.2794 0.036 250.77 / 0.04), 0 10px 30px -14px oklch(0.2794 0.036 250.77 / 0.16);
+  --shadow-card-hover: 0 2px 4px oklch(0.2794 0.036 250.77 / 0.05), 0 20px 40px -20px oklch(0.2794 0.036 250.77 / 0.28);
   --gradient-hero: radial-gradient(60% 70% at 88% 8%, var(--primary-soft) 0%, transparent 70%), radial-gradient(45% 55% at 4% 96%, var(--blue-soft) 0%, transparent 70%);
-  --gradient-navy: radial-gradient(45% 80% at 100% 0%, color-mix(in oklab, var(--primary) 45%, transparent) 0%, transparent 70%), radial-gradient(35% 70% at 0% 100%, color-mix(in oklab, var(--cyan) 22%, transparent) 0%, transparent 70%);
+  --gradient-navy: radial-gradient(45% 80% at 100% 0%, color-mix(in oklab, var(--primary) 34%, transparent) 0%, transparent 70%), radial-gradient(35% 70% at 0% 100%, color-mix(in oklab, var(--teal) 30%, transparent) 0%, transparent 70%);
   --chart-1: oklch(0.4824 0.2178 291.13);
   --chart-2: oklch(0.7625 0.1248 205.49);
-  --chart-3: oklch(0.3371 0.0417 249.15);
+  --chart-3: oklch(0.2794 0.036 250.77);
   --chart-4: oklch(0.5224 0.0297 290.16);
   --chart-5: oklch(0.9456 0.022 300.2);
   --sidebar: oklch(1 0 0);
-  --sidebar-foreground: oklch(0.3371 0.0417 249.15);
+  --sidebar-foreground: oklch(0.2794 0.036 250.77);
   --sidebar-primary: oklch(0.4824 0.2178 291.13);
   --sidebar-primary-foreground: oklch(1 0 0);
   --sidebar-accent: oklch(0.9456 0.022 300.2);
@@ -241,7 +241,7 @@
   &:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-card-hover);
-    border-color: color-mix(in oklab, var(--primary) 30%, var(--border));
+    border-color: color-mix(in oklab, var(--blue) 35%, var(--border));
   }
 }
 
@@ -250,7 +250,7 @@
 }
 
 @utility bg-dots {
-  background-image: radial-gradient(color-mix(in oklab, var(--primary) 18%, transparent) 1px, transparent 1px);
+  background-image: radial-gradient(color-mix(in oklab, var(--blue) 28%, transparent) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 
@@ -262,7 +262,7 @@
 @utility card-on-navy {
   border-radius: var(--radius-xl);
   border: 1px solid var(--navy-line);
-  background-color: color-mix(in oklab, var(--foreground) 70%, var(--navy-deep));
+  background-color: color-mix(in oklab, var(--navy-line) 32%, var(--navy-deep));
   transition:
     transform 0.25s ease,
     border-color 0.25s ease;

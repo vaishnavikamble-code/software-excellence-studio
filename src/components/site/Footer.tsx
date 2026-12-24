@@ -5,7 +5,7 @@ import { blogPosts, company } from "@/lib/site-data";
 
 import { LogoMark } from "./Logo";
 
-const linkCls = "text-on-navy-muted transition-colors hover:text-cyan";
+const linkCls = "text-on-navy-muted transition-colors hover:text-primary-light";
 
 export function Footer() {
   return (

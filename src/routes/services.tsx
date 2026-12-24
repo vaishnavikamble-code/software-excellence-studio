@@ -26,13 +26,13 @@ function ServicesPage() {
       />
       <section className="py-16 lg:py-20">
         <div className="container-site grid gap-6">
-          {offerings.map((o) => (
+          {offerings.map((o, i) => (
             <article
               key={o.id}
               id={o.id}
-              className="card-premium grid scroll-mt-28 gap-6 p-8 sm:grid-cols-[auto_1fr] sm:p-10"
+              className={`card-premium grid scroll-mt-28 gap-6 p-8 sm:grid-cols-[auto_1fr] sm:p-10 ${["bg-lavender-bg", "bg-blue-soft", "bg-warm-soft"][i] ?? ""}`}
             >
-              <IconTile icon={o.icon} />
+              <IconTile icon={o.icon} tone={(["primary", "blue", "teal"] as const)[i] ?? "primary"} plain />
               <div>
                 <h2 className="text-2xl font-semibold text-foreground sm:text-3xl">{o.title}</h2>
                 <p className="mt-3 text-lg text-foreground">{o.text}</p>
